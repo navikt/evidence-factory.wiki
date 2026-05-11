@@ -1,5 +1,3 @@
-# Policy-as-code gates
-
 Policies live in `policy/` and are executed by **Conftest** against `evidence/manifest.json`.
 
 Gates are intentionally strict about:
