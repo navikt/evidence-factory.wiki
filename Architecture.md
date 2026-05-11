@@ -1,5 +1,3 @@
-# Architecture
-
 ## Two-layer model
 
 **Governance kernel (definition)**
