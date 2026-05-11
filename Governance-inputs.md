@@ -1,4 +1,4 @@
-The `[governance/](https://github.com/navikt/evidence-factory/tree/main/governance)` folder holds structured JSON governance inputs that are treated as **required evidence** and included in the evidence bundle. Filenames are treated as a stable API. Each file has `schema_version`, `title`, and `body`.
+The [`governance/`](https://github.com/navikt/evidence-factory/tree/main/governance) folder holds structured JSON governance inputs that are treated as **required evidence** and included in the evidence bundle. Filenames are treated as a stable API. Each file has `schema_version`, `title`, and `body`.
 
 Expected files (minimum kernel):
 
