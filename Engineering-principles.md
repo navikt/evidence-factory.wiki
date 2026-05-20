@@ -2,8 +2,8 @@ These implementation discipline principles keep the design commitments honest.
 
 ## Governance implementation
 * **Policy as code.**  Governance rules live in version-controlled source code. They are unit-tested, run locally and in CI, and fail the pipeline when required evidence is missing or invalid.
-* **Human-readable audit trail.**  Evidence artifacts and schemas, policy intent documentation, traceability records, and evaluation results are structured or documented so that governance specialists don't need developer support to be able to follow the chain from compliance claim to supporting artifact. 
 * **Explicit policy coverage.**  A governance claim counts as verified only when an automated check can fail against the claim.  An unverified claim is an explicit state, not an absence of metadata.
+* **Human-readable audit trail.**  Evidence artifacts and schemas, policy intent documentation, traceability records, and evaluation results are structured or documented so that governance specialists don't need developer support to be able to follow the chain from compliance claim to supporting artifact. 
 
 ## Evidence integrity 
 * **Mandatory provenance.**  Every evidence artifact records where it came from: source inputs, generating script, git commit, and CI run.
