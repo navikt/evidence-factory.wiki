@@ -1,4 +1,20 @@
-Goals say something about _what_ a project intends to accomplish; design principles[*](#aims) guide our choices about _how_ to achieve those goals.  In order to stay grounded in reality, every principle specifies what this project would look like if the choice had been made differently.  Additionally, at the bottom of the page you can see the PoC [implementation status](#status) for every principle.
+Goals say something about _what_ a project intends to accomplish; design principles[*](#aims) guide our choices about _how_ to achieve those goals.  
+
+In order to stay grounded in reality, every principle specifies what this project would look like if the choice had been made differently.  We list the PoC implementation status for every principle.  And since this is a governance system whose own claims have to survive scrutiny, we also address what the principle does _not_ establish.  
+
+Check out the wiki page on [Research questions](Research-questions/) to see more about where we want to go.
+
+<details><summary>Three things "verifiable" can mean</summary>
+<br>
+
+Several principles below turn on the rather imprecise word _verifiable_.  That term can be understood in multiple ways, and it's important to distinguish them:
+
+- **Verification:** Does the artifact satisfy the check? Decidable and mechanical. This is what L1–L2 do, and we can show it.
+- **Validation:** Does the check correspond to the legal obligation? Interpretive, contestable, and not machine-decidable. This is determined by a legal scholar, not a hash.
+- **Grounding:** Does the artifact stay true of the running system as data, context, and providers drift? Here we need access to extralinguistic reality (runtime monitors, independent testing, human review). It is the hard edge of L4.
+
+The Evidence Factory is strong on verification, deliberately modest about validation, and necessarily bounded on grounding. Each "What it doesn't establish" below says which of the three a principle is reaching for, and where it stops.
+</details>
 
 ## 1. Falsifiability
 
@@ -6,67 +22,85 @@ Goals say something about _what_ a project intends to accomplish; design princip
 
 *How we could have chosen differently:* The alternative is compliance as narrative, where the system's ostensible fulfillment of the requirements is described in prose that can't be contradicted. 
 
+*Where we are now:* 1. Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is falsifiability at **L1–L2**.  
 
-## 2. Transparency and independent verifiability
-*What it means:* The code that shows the organization's interpretation of the legal requirements, the evidence manifest, and the checks that gate the build are all public.  The manifest is content-addressed and signed, so its existence and integrity can be independently verified.  Anyone reviewing the evidence can check it themselves (recompute the hashes, verify the signature) without trusting the organization's word or pipeline.
+*What's not established:* Falsifiable checks are necessary, but they're not sufficient.  The check can be perfectly decidable ("does human-oversight.json exist and match schema) and still be a poor proxy for the obligation it stands in for (real-life meaningful human oversight under [Article 14](https://explorer.artificialintelligenceact.eu/en/#article-14)). That gap is _construct validity:_ does passing the check mean the obligation has actually been met, and it must be settled by a jurist, not by the check passing. Principle 8 is where we flesh out that claim.
 
-*How we could have chosen differently:* The alternative is a database or report the producer can author at will, which is all well and good as long as you trust the producer.  In high-risk public-sector use, however, the auditor is adversarial by design: a supervisory authority (Nkom), an appeals body (Nav klageinstans), a journalist exercising right of access.  Evidence that depends on trusting the producer fails exactly when trust is insufficient. 
+
+## 2. Public rules, adversary-checkable integrity
+*What it means:* The files that encode the organization's interpretation of the legal requirements, the evidence manifest, and the checks that gate the build are all public.  The manifest is content-addressed and signed, so its existence and integrity can be independently verified.  Anyone reviewing the evidence can recompute the hashes and verify the signature without taking the producer's word for it.
+
+*How we could have chosen differently:* If the evidence exists at all, it often lives as a PDF report in an Enterprise Content Management system, or maybe even in a proper Governance, Risk, and Compliance system with role-based access control, audit logs, and tamper-resistant storage.  We still have to trust the producer's systems.  In high-risk public-sector use, however, the auditor is adversarial by design: a supervisory authority (Nkom), an appeals body (Nav klageinstans), a journalist exercising right of access.  Controls you have to trust fail precisely when trust is insufficient; evidence you can recompute does not.
+
+*Where we are now:* Each run emits a content-addressed manifest bound to a commit and a CI run; on main the bundle is signed for tamper-evidence. Existence and integrity at L1–L2. TCB composition not yet specified.
+
+*What's not established:* Signing and content-addressing give integrity and tamper-evidence. They do not give validity. A signature proves the bytes are unchanged since signing, not that they were true when signed. So this principle relocates trust, it does not remove it.  Verifying evidence validity still rests on the build environment and the legal interpretations.
 
 ## 3. Fail-closed
 
-*What it means:* When required evidence is missing, the build stops.  _Blocked-until-shown-compliant_ is the default, not _allowed-until-shown-otherwise_.  This mirrors the [AI Act's own requirement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) that a high-risk system registers its conformity assessment documentation before it is put into service.
+*What it means:* When required evidence is missing, the build stops.  _Blocked-until-shown-compliant_ is the default, not _allowed-until-shown-otherwise_.  This mirrors the AI Act's structure: a high-risk system must clear its conformity assessment and registration obligations before it is placed on the market or put into service.
 
-*How we could have chosen differently:* The alternative is "fail-open", where we by default allow deployment with failing checks.  That usually ends up as "ship first, document later".  In other words, systems in production whose evidence is hypothetical or simply false.
+*How we could have chosen differently:* The alternative is "fail-open", where we by default allow deployment with failing checks.  That usually becomes "ship first, document later": systems in production whose evidence is hypothetical or simply false.
 
+*Where we are now:* Presence gates fail the pipeline on any missing required artifact, with an actionable message naming the file, the error, and the fix. Strict at L1. Override paths exist for DevEx, but a waiver is itself recorded evidence. 
 
-## 4. Substrate-agnostic governance 
-
-*What it means:*  Governance is based on what the law actually cares about: outcomes and claims.  We encode what the system must demonstrate, not how it's built. This means that a rules engine, a gradient-boosted model, and a foundation-model integration face identical evidence requirements so long as they serve the same purpose. The factory translates between pipeline outputs and legal obligations.
-
-*How we could have chosen differently:* We could couple the checks to model internals, but then governance requirements must be reinterpreted every time the technology changes.  Alternatively we could use bespoke checklists per architecture type.  Both approaches result in multiple interpretations of the same requirements, which will lead to inconsistencies at scale.  
+*What's not established:* "Fail-closed" can make claims about the system's evidence as measured against encoded requirement set, but it's silent about the _completeness_ of that set against the legal corpus.  Coverage of the encoding against the law is a separate, unguaranteed property that has to be tracked somewhere other than the gate.  Additionally, a waiver that the team can self-approve is exactly the kind of compliance theater we're trying to avoid by using this system: recorded, exceptional, and useless as a control. The authority to grant a waiver must itself be bounded and evidenced. Who may grant it, on what grounds, with what expiry, and reviewed by whom?
 
 
-## 5. Centrally defined requirements, locally generated evidence
+## 4. Govern the claim, not the construction
+
+*What it means:*  Governance is based on what the law actually cares about: outcomes and claims.  We encode what the system must demonstrate, not how it's built. A rules engine, a gradient-boosted model, and a foundation-model integration face identical evidence requirements so long as they serve the same purpose. The factory translates between pipeline outputs and legal obligations.
+
+*How we could have chosen differently:* We could couple the checks to model internals, but then governance requirements must be reinterpreted every time the technology changes.  Or we could keep bespoke checklists per architecture type.  Both approaches result in multiple interpretations of the same requirements, which will lead to inconsistencies at scale.  
+
+*Where we are now:*  The checks reference governance requirements, not system internals. Substrate-agnostic at L1–L2.
+
+*What's not established:* This whole abstraction rests on one phrase: "so long as they serve the same purpose." Substrate-agnosticism relocates all of the interpretive burden onto the classification of intended purpose...exactly the kind of human-asserted, contestable input "fail-closed" cannot validate.
+
+
+## 5. Central interpretation, local emission
 
 *What it means:* A central governance team turns legal requirements into machine-checkable criteria; the systems that integrate the Evidence Factory emit the required evidence as a byproduct of their normal build and deployment, in the formats those pipelines already produce.  
 
 *How we could have chosen differently:*  Rather than defining centrally what it means to be compliant, we could leave the legal interpretation up to the teams building the systems.  That would lead to multiple interpretations and a massive duplication of effort.
 
+*Where we are now:* Compliance logic lives in policy-as-code. Currently only in this repo, but the design allows central definition. Evidence is produced automatically in the normal development process. Working at L1–L2 for a small subset of requirements. 
 
-## 6. Easy to do right; hard to make mistakes
+*What's not established:* Two limits here, both deliberate trade-offs rather than oversights: 
+- Consistency cuts both ways: when the central interpretation is wrong, every integrated system is consistently, confidently wrong.
+- The "byproduct" only carries trust when it's is causally downstream of the thing it attests.  How we differentiate between causal byproducts vs. separately-authorable assertions is a major open issue.
 
-*What it means:* No motivation or memory required.  The factory is built so the compliant path is the easy one.  Documentation is an output of the work a team already does, not a separate, manual process. Error messages say what to fix, policies are readable for their target audience.  No deployment without passing the checks.  
+
+## 6. The compliant path is the easy path
+
+*What it means:* No motivation or memory required.  The factory is built so the compliant path is the easy one.  Documentation is an output of the work a team already does, not a separate, manual process. Error messages say what to fix, policies are readable for their target audience, and there is no deployment without passing the checks.  
 
 *How we could have chosen differently:* We could leave compliance dependent on expertise, vigilance, patience, motivation, or threat of punishment, but then it's likely to get bypassed or completed in a perfunctory manner.
 
+*Where we are now:*  Gate failures are actionable (e.g. `missing required file: governance/human-oversight.json`) Policies are public and human-readable, **L1–L2**. The wider claim is still partly aspirational: the factory is navigable by engineers, less so by the auditor reading the bundle cold. 
 
-## 7. Continuous evidence over the lifecycle
+*What's not established:* "Hard to make mistakes" addresses accidental non-compliance. More sinister is the waiver path mentioned in principle 3 ("Fail-closed").  The mentioned waiver model needs to be decided upon. 
 
-*What it means:* Governance is integrated with the system from the first commit to decommissioning.  Version-controlled policies define what counts as a meaningful change. Each such change produces a new evidence package; previously-generated evidence is never overwritten. And a rollback is not an exit from the evidence trail; it's a new entry. Each evidence artifact records both the system version evaluated and the governance policy version that defined the criteria. The machine-checkable rules that encode governance requirements are versioned and amendable; corrections are treated and tracked as changes.
+## 7. Evidence is append-only and lifecycle-long
 
-*How we could have chosen differently:* The alternative is periodic or ad-hoc analysis.  But systems drift, get repurposed, get updated, get deprecated.  If the compliance documentation isn't tied to the actual changes that affect outcomes, it's likely to be out of date (which is to say, false).  If the governance criteria aren't version-controlled as well, we can't tell which criteria the system was evaluated up against. And we certainly don't want to keep those static: governance criteria that can't be updated can't be improved.
+*What it means:* Governance is integrated with the system from the first commit to decommissioning.  Version-controlled policies define what counts as a meaningful change. Each such change produces a new evidence package; previously-generated evidence is never overwritten. And a rollback is not an exit from the evidence trail; it's a new entry. Each evidence artifact records both the system version evaluated and the governance policy version that defined the criteria. The rules that encode governance requirements are versioned and amendable; corrections are tracked as changes, because governance criteria that can't be updated can't be upgraded.
 
+*How we could have chosen differently:* The alternative is periodic or ad-hoc analysis.  But systems drift, get repurposed, get updated, get deprecated.  If the compliance documentation isn't tied to the actual changes that affect outcomes, it's likely to be out of date (which is to say, false).  If the governance criteria aren't version-controlled as well, we can't tell which criteria the system was evaluated up against.
 
----
-<a name="status" />
+*Where we are now:*  New evidence is produced per run.  Local runs save evidence to the `evidence` folder.  Runs on push to `main` currently store evidence attached to the [workflow run](https://github.com/navikt/evidence-factory/actions?query=workflow%3Aevidence-factory+branch%3Amain). Those artifacts are only retained for 90 days, however, so we'll need to figure out a new solution for that ([Issue #11](https://github.com/navikt/evidence-factory/issues/11)). Policy version is not yet embedded in evidence artifacts (see [Issue #31](https://github.com/navikt/evidence-factory/issues/31)). 
 
-## Implementation status  
+*What's not established:* Our trigger for re-evaluation is anchored to changes in the code, but it's largely real-world changes that invalidate the evidence: data drift, a shift in deployment context, a model provider silently updating behavior behind an API, a regulatory reinterpretation. This mismatch between what triggers a re-run and what actually invalidates evidence is the core open problem of the whole lifecycle claim, and it is where this principle hands off to grounding (L4).
 
-The current PoC implementation level for each principle uses the four-layer framework from the project's research framing:
-- **L1 presence:** the evidence exists
-- **L2 structure:** the evidence is well-formed
-- **L3 coherence:** the claims are internally consistent and makes sense
-- **L4 grounded validity:** the evidence stays true of the running system as the system, data, and context change
+## 8. Interpretation is a versioned artifact, separate from the check
 
-1. **Falsifiability:** Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is  falsifiability at **L1–L2**.
-2. **Transparent rules and independent verifiability:** Each run emits a content-addressed manifest bound to a commit and a CI run; on `main` the bundle is signed for tamper-evidence. This establishes existence and integrity at **L1–L2**. 
-3. **Fail-closed:** Presence gates fail the pipeline on any missing required artifact, with an actionable message naming the file, the nature of the error, and how to fix the issue.  The PoC is currently strict at **L1**. Override paths exist to ease DevEx, but a waiver is itself evidence: auditable, exceptional, recorded, and not a quiet way of bypassing the gate. 
-4. **Substrate-agnostic governance:**  The PoC is uses a synthetic binary classifier as a stand-in target system.  The factory's checks are based on the governance requirements and do not reference any aspects of the system's internals.  This is substrate-agnostic governance at **L1–L2**.    
-5. **Centrally defined requirements, locally generated evidence:** Compliance logic lives in policy-as-code. This code is currently only in this repo, but the system design allows for central definition.  Evidence of the system's compliance is produced automatically in the normal development process.  The current implementation is working at **L1–L2** for a small subset of requirements.
-6. **Easy to do right; hard to do wrong:**  Gate failures are actionable (e.g. `missing required file: governance/human-oversight.json`) Policies are public and human-readable, **L1–L2**. The wider claim is still partly aspirational: the factory is navigable by engineers, less so by the auditor reading the bundle cold. 
-7. **Continuous evidence over the lifecycle:**  New evidence is produced per run.  Local runs save evidence to the `evidence` folder.  Runs on push to main currently store evidence attached to the [workflow run](https://github.com/navikt/evidence-factory/actions?query=workflow%3Aevidence-factory+branch%3Amain); those artifacts are only retained for 90 days, so we'll need to figure out a new solution for that ([Issue #11](https://github.com/navikt/evidence-factory/issues/11)). Policy version is not yet embedded in evidence artifacts (see [Issue #31](https://github.com/navikt/evidence-factory/issues/31)).  We also need to figure out how to handle changes requiring updated evidence that don't involve changes to the source code!
+*What it means:* The legal interpretation (what the obligation requires, and why) is a distinct, versioned, reviewable artifact addressing the question, the alternatives considered, the conclusion, and the consequence for the evaluation.  Checks reference the interpretations by ID and version.  This ensures that implementation bugs (check ≠ interpretation) and legal errors(interpretation ≠ law) can be contested independently.    
 
-Check out the wiki page on [Research questions](Research-questions/) to see more about where we want to go.
+*How we could have chosen differently:* We could fuse the interpretation into the policy code. Then an interpretation dispute and a coding bug look identical to anyone reading the bundle cold — and the jurist has nowhere to register a disagreement except by editing executable code, which is the wrong instrument.
+
+*Where we are now:* Not implemented (L0). No interpretations written yet; interpretation and check are currently fused in the policy code.
+
+*What's not established:* Separating the interpretation makes it locatable, attributable, and contestable, but the validity of an interpretation is argued, not computed.  This principle just guarantees that there's a specific, versioned artifact to argue about.
+
 
 ***
 
