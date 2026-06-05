@@ -1,0 +1,2 @@
+* To what extent can specific obligations of the EU AI Act be translated into deterministic, machine-readable checks versus those requiring non-deterministic human judgment, and where lies the optimal "human-in-the-loop" threshold for automated compliance pipelines?
+* Can LLMs or formal verification methods be reliably employed to perform semantic validation of governance documentation against regulatory texts (like the AI Act) within a CI/CD pipeline, and what are the failure modes when these models hallucinate compliance where none exists?
