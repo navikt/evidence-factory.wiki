@@ -58,61 +58,48 @@ The current PoC implementation level for each principle uses the four-layer fram
 - **L3 coherence:** the claims are internally consistent and makes sense
 - **L4 grounded validity:** the evidence stays true of the running system as the system, data, and context change
 
-1. *Falsifiability:* Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is  falsifiability at **L1–L2**.
-2. *Transparent rules and independent verifiability:* Each run emits a content-addressed manifest bound to a commit and a CI run; on `main` the bundle is signed for tamper-evidence. This establishes existence and integrity at **L1–L2**. 
-
-3. *Fail-closed:* Presence gates fail the pipeline on any missing required artifact, with an actionable message naming the file, the nature of the error, and how to fix the issue.  The PoC is currently strict at **L1**. Override paths exist to ease DevEx, but a waiver is itself evidence: auditable, exceptional, recorded, and not a quiet way of bypassing the gate. 
-
-4. *Substrate-agnostic governance:*  The PoC is uses a synthetic binary classifier as a stand-in target system.  The factory's checks are based on the governance requirements and do not reference any aspects of the system's internals.  This is substrate-agnostic governance at **L1–L2**.    
-
-5. *Centrally defined requirements, locally generated evidence:* Compliance logic lives in policy-as-code. This code is currently only in this repo, but the system design allows for central definition.  Evidence of the system's compliance is produced automatically in the normal development process.  The current implementation is working at **L1–L2** for a small subset of requirements.
-
-6. *Easy to do right; hard to do wrong:*  Gate failures are actionable (e.g. `missing required file: governance/human-oversight.json`) Policies are public and human-readable, **L1–L2**. The wider claim is still partly aspirational: the factory is navigable by engineers, less so by the auditor reading the bundle cold. 
-
-7. *Continuous evidence over the lifecycle:*  New evidence is produced per run.  Local runs save evidence to the `evidence` folder.  Runs on push to main currently store evidence attached to the [workflow run](https://github.com/navikt/evidence-factory/actions?query=workflow%3Aevidence-factory+branch%3Amain); those artifacts are only retained for 90 days, so we'll need to figure out a new solution for that ([Issue #11](https://github.com/navikt/evidence-factory/issues/11)). Policy version is not yet embedded in evidence artifacts (see [Issue #31](https://github.com/navikt/evidence-factory/issues/31)).  We also need to figure out how to handle changes requiring updated evidence that don't involve changes to the source code!
+1. **Falsifiability:** Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is  falsifiability at **L1–L2**.
+2. **Transparent rules and independent verifiability:** Each run emits a content-addressed manifest bound to a commit and a CI run; on `main` the bundle is signed for tamper-evidence. This establishes existence and integrity at **L1–L2**. 
+3. **Fail-closed:** Presence gates fail the pipeline on any missing required artifact, with an actionable message naming the file, the nature of the error, and how to fix the issue.  The PoC is currently strict at **L1**. Override paths exist to ease DevEx, but a waiver is itself evidence: auditable, exceptional, recorded, and not a quiet way of bypassing the gate. 
+4. **Substrate-agnostic governance:**  The PoC is uses a synthetic binary classifier as a stand-in target system.  The factory's checks are based on the governance requirements and do not reference any aspects of the system's internals.  This is substrate-agnostic governance at **L1–L2**.    
+5. **Centrally defined requirements, locally generated evidence:** Compliance logic lives in policy-as-code. This code is currently only in this repo, but the system design allows for central definition.  Evidence of the system's compliance is produced automatically in the normal development process.  The current implementation is working at **L1–L2** for a small subset of requirements.
+6. **Easy to do right; hard to do wrong:**  Gate failures are actionable (e.g. `missing required file: governance/human-oversight.json`) Policies are public and human-readable, **L1–L2**. The wider claim is still partly aspirational: the factory is navigable by engineers, less so by the auditor reading the bundle cold. 
+7. **Continuous evidence over the lifecycle:**  New evidence is produced per run.  Local runs save evidence to the `evidence` folder.  Runs on push to main currently store evidence attached to the [workflow run](https://github.com/navikt/evidence-factory/actions?query=workflow%3Aevidence-factory+branch%3Amain); those artifacts are only retained for 90 days, so we'll need to figure out a new solution for that ([Issue #11](https://github.com/navikt/evidence-factory/issues/11)). Policy version is not yet embedded in evidence artifacts (see [Issue #31](https://github.com/navikt/evidence-factory/issues/31)).  We also need to figure out how to handle changes requiring updated evidence that don't involve changes to the source code!
 
 Check out the wiki page on [Research questions](Research-questions/) to see more about where we want to go.
 
 ***
 
 <details id="aims">
-<summary>Nav's AI Management System's Design Principles</summary>
+<summary><strong>Nav's AI Management System's Design Principles</strong></summary>
+<br>
 
-An AI governance system is more than a collection of requirements and documentation. It's the infrastructure for how we organize processes, assign responsibilities, and deploy tooling. While regulations and standards specify *what* we must achieve, these design principles set the direction for *how* we manage AI, given the context and constraints within which we operate.
+The Evidence Factory (EF) is one of the ways we're operationalizing Nav's AI Management system (AIMS).  This means EF needs to be developed in concordance with Nav's AIMS Design Principles.
 
-These principles act as a compass for developing the governance system itself. They ensure that Nav's employees, regardless of team or department, experience the AI governance system as coherent and recognizable. They help us make consistent choices about what to standardize, what needs flexibility, and what should be built directly into the workflow.
+An AI governance system is more than a collection of requirements and documentation. It's the infrastructure for how we organize processes, assign responsibilities, and deploy tooling. While regulations and standards specify *what* we must achieve, these design principles set the direction for *how* we manage AI, given the context and constraints within which we operate. 
 
-The Evidence Factory (EF) is one of the ways we're operationalizing Nav's AI Management system (AIMS).  This means EF needs to be developed in concordance with Nav's AIMS Design Principles. 
+These principles act as a compass for developing the governance system itself. They ensure that Nav's employees, regardless of team or department, experience the AI governance system as coherent and recognizable. They help us make consistent choices about what to standardize, what needs flexibility, and what should be built directly into the workflow. 
 
-*Note: These principles shape how we design and improve the governance system as a whole. They don't replace the specific assessments made for individual AI systems.*
+*Note: These principles shape how we design and improve the governance system as a whole. They don't replace the specific assessments made for individual AI systems.* 
 
-1. *Systematic and integrated:* AI governance can't happen ad hoc or in isolation. It has to connect with everything else Nav does, grounded in shared agency-level frameworks for management, quality, and internal control. Shared ground rules make it possible to compare results and learn across the organization.
+1. **Systematic and integrated:** AI governance can't happen ad hoc or in isolation. It has to connect with everything else Nav does, grounded in shared agency-level frameworks for management, quality, and internal control. Shared ground rules make it possible to compare results and learn across the organization.
+    - *Reuse and adaptation:* We don't reinvent the wheel. Where possible, we use existing processes and roles and adapt them to cover the AI domain.
+    - *Shared framework, local autonomy:* There's a clear balance between central control and local ownership. Principles, requirements, and templates are set at agency level; individual risk owners find the best solutions within those boundaries.
+   - *Holistic perspective:* Quality and internal control are connected. The governance system should help us assess how changes in one process affect Nav as a whole.
 
-- **Reuse and adaptation:** We don't reinvent the wheel. Where possible, we use existing processes and roles and adapt them to cover the AI domain.
+2. **Proportionate and risk-based:** Governance must balance the drive to explore opportunities with the responsibility to operate safely and lawfully, taking users, society, employees, suppliers, and public trust into consideration. Requirements and oversight scale with uncertainty, risk, and consequence, with clear prioritization criteria so we're consistent about what triggers stricter requirements.
+    - *Governance force where it's needed:* Stricter requirements for assessment, documentation, decision authority, and control apply when the potential for serious harm is high or when uncertainty is substantial.
+    - *Resources where the need is greatest:* We direct support, capacity, and expertise to where risk or complexity warrants it, while avoiding making low-risk work unnecessarily burdensome.
 
-- **Shared framework, local autonomy:** There's a clear balance between central control and local ownership. Principles, requirements, and templates are set at agency level; individual risk owners find the best solutions within those boundaries.
+3. **Lifecycle-oriented and learning:** Governance is not a one-time exercise at launch. It must follow systems from start to finish. We continuously use what we learn to make governance simpler and more precise.
+    - *The whole journey, from concept to retirement:* We shift focus from a single checkpoint at launch to continuous oversight. When governance and support accompany a solution throughout its lifecycle, we catch risks and changes as they emerge rather than cleaning up afterward.
+    - *Thresholds and sensors:* Governance must have built-in mechanisms that signal when something changes materially. When technology, regulation, or scope of use cross a defined threshold, the system should automatically trigger a reassessment.
+    - *Systematic improvement:* We don't just perform governance, we evaluate whether it actually works. By learning from failures and successes, we adjust requirements and tools so the governance system becomes more practical and less cumbersome with each iteration.
 
-- **Holistic perspective:** Quality and internal control are connected. The governance system should help us assess how changes in one process affect Nav as a whole.
+4. **Built-in verifiability and traceability:** It's the facts that count, not the narrative. We build governance into our workflows and systems so that quality can be verified with data, not just described after the fact. Status must be testable: if we claim everything is in order, we must be able to prove it, and the data must be capable of disproving us.
+    - *Evidence-based, testable governance:* We make requirements and controls concrete by way of clear criteria and indicators. For each requirement, we define exactly what constitutes compliance and what counts as a deviation.
+    - *Built-in and automated evidence generation:* Traces and evidence must arise continuously in the tools we use, not as manual follow-up work.
+    - *Traceability with integrity:* We can follow decisions and controls back to their source: who did what, when, why, and in what context. Critical evidence must be technically immutable.
 
-2. *Proportionate and risk-based:* Governance must balance the drive to explore opportunities with the responsibility to operate safely and lawfully, taking users, society, employees, suppliers, and public trust into consideration. Requirements and oversight scale with uncertainty, risk, and consequence, with clear prioritization criteria so we're consistent about what triggers stricter requirements.
 
-- **Governance force where it's needed:** Stricter requirements for assessment, documentation, decision authority, and control apply when the potential for serious harm is high or when uncertainty is substantial.
-
-- **Resources where the need is greatest:** We direct support, capacity, and expertise to where risk or complexity warrants it, while avoiding making low-risk work unnecessarily burdensome.
-
-3. *Lifecycle-oriented and learning:* Governance is not a one-time exercise at launch. It must follow systems from start to finish. We continuously use what we learn to make governance simpler and more precise.
-
-- **The whole journey, from concept to retirement:** We shift focus from a single checkpoint at launch to continuous oversight. When governance and support accompany a solution throughout its lifecycle, we catch risks and changes as they emerge rather than cleaning up afterward.
-
-- **Thresholds and sensors:** Governance must have built-in mechanisms that signal when something changes materially. When technology, regulation, or scope of use cross a defined threshold, the system should automatically trigger a reassessment.
-
-- **Systematic improvement:** We don't just perform governance, we evaluate whether it actually works. By learning from failures and successes, we adjust requirements and tools so the governance system becomes more practical and less cumbersome with each iteration.
-
-4. *Built-in verifiability and traceability:* It's the facts that count, not the narrative. We build governance into our workflows and systems so that quality can be verified with data, not just described after the fact. Status must be testable: if we claim everything is in order, we must be able to prove it, and the data must be capable of disproving us.
-
-- **Evidence-based, testable governance:** We make requirements and controls concrete by way of clear criteria and indicators. For each requirement, we define exactly what constitutes compliance and what counts as a deviation.
-
-- **Built-in and automated evidence generation:** Traces and evidence must arise continuously in the tools we use, not as manual follow-up work.
-
-- **Traceability with integrity:** We can follow decisions and controls back to their source: who did what, when, why, and in what context. Critical evidence must be technically immutable.
 </details>
