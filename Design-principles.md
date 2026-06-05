@@ -46,7 +46,8 @@ Goals say something about _what_ a project intends to accomplish; design princip
 
 *How we could have chosen differently:* The alternative is periodic or ad-hoc analysis.  But systems drift, get repurposed, get updated, get deprecated.  If the compliance documentation isn't tied to the actual changes that affect outcomes, it's likely to be out of date (which is to say, false).  If the governance criteria aren't version-controlled as well, we can't tell which criteria the system was evaluated up against. And we certainly don't want to keep those static: governance criteria that can't be updated can't be improved.
 
-<a name="status">
+<a name="status" />
+
 ## Implementation status  
 
 The current PoC implementation level for each principle uses the four-layer framework from the project's research framing:
