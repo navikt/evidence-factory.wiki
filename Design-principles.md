@@ -12,7 +12,6 @@ Goals say something about _what_ a project intends to accomplish; design princip
 
 *How we could have chosen differently:* The alternative is a database or report the producer can author at will, which is all well and good as long as you trust the producer.  In high-risk public-sector use, however, the auditor is adversarial by design: a supervisory authority (Nkom), an appeals body (Nav klageinstans), a journalist exercising right of access.  Evidence that depends on trusting the producer fails exactly when trust is insufficient. 
 
-
 ## 3. Fail-closed
 
 *What it means:* When required evidence is missing, the build stops.  _Blocked-until-shown-compliant_ is the default, not _allowed-until-shown-otherwise_.  This mirrors the [AI Act's own requirement](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) that a high-risk system registers its conformity assessment documentation before it is put into service.
@@ -76,16 +75,15 @@ Check out the wiki page on [Research questions](Research-questions/) to see more
 <details id="aims">
 <summary>Nav's AI Management System's Design Principles</summary>
 
-The Evidence Factory (EF) is one of the ways we're operationalizing Nav's AI Management system (AIMS).  This means EF needs to be developed in concordance with Nav's AIMS Design Principles. 
-
-### Nav's AI Management System's Design Principles
 An AI governance system is more than a collection of requirements and documentation. It's the infrastructure for how we organize processes, assign responsibilities, and deploy tooling. While regulations and standards specify *what* we must achieve, these design principles set the direction for *how* we manage AI, given the context and constraints within which we operate.
 
 These principles act as a compass for developing the governance system itself. They ensure that Nav's employees, regardless of team or department, experience the AI governance system as coherent and recognizable. They help us make consistent choices about what to standardize, what needs flexibility, and what should be built directly into the workflow.
 
+The Evidence Factory (EF) is one of the ways we're operationalizing Nav's AI Management system (AIMS).  This means EF needs to be developed in concordance with Nav's AIMS Design Principles. 
+
 *Note: These principles shape how we design and improve the governance system as a whole. They don't replace the specific assessments made for individual AI systems.*
 
-#### Systematic and integrated
+1. Systematic and integrated
 
 AI governance can't happen ad hoc or in isolation. It has to connect with everything else Nav does, grounded in shared agency-level frameworks for management, quality, and internal control. Shared ground rules make it possible to compare results and learn across the organization.
 
@@ -95,7 +93,7 @@ AI governance can't happen ad hoc or in isolation. It has to connect with everyt
 
 - **Holistic perspective:** Quality and internal control are connected. The governance system should help us assess how changes in one process affect Nav as a whole.
 
-#### Proportionate and risk-based
+2. Proportionate and risk-based
 
 Governance must balance the drive to explore opportunities with the responsibility to operate safely and lawfully, taking users, society, employees, suppliers, and public trust into consideration. Requirements and oversight scale with uncertainty, risk, and consequence, with clear prioritization criteria so we're consistent about what triggers stricter requirements.
 
@@ -103,7 +101,7 @@ Governance must balance the drive to explore opportunities with the responsibili
 
 - **Resources where the need is greatest:** We direct support, capacity, and expertise to where risk or complexity warrants it, while avoiding making low-risk work unnecessarily burdensome.
 
-#### Lifecycle-oriented and learning
+3. Lifecycle-oriented and learning
 
 Governance is not a one-time exercise at launch. It must follow systems from start to finish. We continuously use what we learn to make governance simpler and more precise.
 
@@ -113,7 +111,7 @@ Governance is not a one-time exercise at launch. It must follow systems from sta
 
 - **Systematic improvement:** We don't just perform governance, we evaluate whether it actually works. By learning from failures and successes, we adjust requirements and tools so the governance system becomes more practical and less cumbersome with each iteration.
 
-#### Built-in verifiability and traceability
+4. Built-in verifiability and traceability
 
 It's the facts that count, not the narrative. We build governance into our workflows and systems so that quality can be verified with data, not just described after the fact. Status must be testable: if we claim everything is in order, we must be able to prove it, and the data must be capable of disproving us.
 
