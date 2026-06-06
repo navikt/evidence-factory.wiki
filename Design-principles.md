@@ -1,19 +1,29 @@
 Goals say something about _what_ a project intends to accomplish; design principles[*](#aims) guide our choices about _how_ to achieve those goals.  
 
-In order to stay grounded in reality, every principle specifies what this project would look like if the choice had been made differently.  We list the PoC implementation status for every principle.  And since this is a governance system whose own claims have to survive scrutiny, we also address what the principle does _not_ establish.  
+In order to stay intellectually honest, every principle specifies what this project would look like if the choice had been made differently.  We list the PoC implementation status for every principle.  And since this is a governance system whose own claims have to survive scrutiny, we also address what the principle does _not_ establish.  
 
 Check out the wiki page on [Research questions](Research-questions/) to see more about where we want to go.
 
-<details><summary>Three things "verifiable" can mean</summary>
+<details><summary>Two axes: how deep the evidence goes, and what kinds of claim it supports:</summary>
 <br>
 
-Several principles below turn on the rather imprecise word _verifiable_.  That term can be understood in multiple ways, and it's important to distinguish them:
+This project uses a four-layer model to label the _depth_ of evidence:
 
-- **Verification:** Does the artifact satisfy the check? Decidable and mechanical. This is what L1–L2 do, and we can show it.
-- **Validation:** Does the check correspond to the legal obligation? Interpretive, contestable, and not machine-decidable. This is determined by a legal scholar, not a hash.
-- **Grounding:** Does the artifact stay true of the running system as data, context, and providers drift? Here we need access to extralinguistic reality (runtime monitors, independent testing, human review). It is the hard edge of L4.
+- **L1 presence:** The evidence exists.
+- **L2 structure:** The evidence is well-formed.
+- **L3 coherence:** The claims are mutually consistent across artifacts (referential consistency, e.g. the model version in the risk assessment matches the model card).
+- **L4 grounded validity:** The evidence stays true of the running system as the system, data, and context change. This is where the factory hands off to runtime monitoring and human review.
+
+The _kinds of claim_ evidence can support are on a different axis:   
+
+- **Verification:** Does the artifact satisfy the check?  This kind of claim is decidable and mechanical, and is what we're talking about at **L1 - L3**.  Verification answers the questions "Are we doing things right?" and "How thoroughly?".
+- **Validation:** Does the check correspond to the legal obligation?  These kinds of claims are subject to interpretation, contestable, and are not machine-decidable.  They're determined by a jurist, not a hash. Validation asks: "Are we doing the right thing?"  
+- **Grounding:** Does the artifact stay true of the running system as data, context, and providers drift? These are claims that can only be assessed by accessing extralinguistic reality. This is **L4**.  Grounding asks: "Does this represent what's actually happening in the real world?"  
+
+The depth of the evidence is orthogonal to the kinds of claims that it can support.  A system can pass L1–L3 flawlessly and still fail validation, because validation asks whether the checks were the _right_ checks, not whether the checks ran _correctly_. Grounding asks whether claims stay true as the world moves. 
 
 The Evidence Factory is strong on verification, deliberately modest about validation, and necessarily bounded on grounding. Each "What it doesn't establish" below says which of the three a principle is reaching for, and where it stops.
+
 </details>
 
 ## 1. Falsifiability
