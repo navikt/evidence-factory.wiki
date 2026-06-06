@@ -20,9 +20,9 @@ The _kinds of claim_ evidence can support are on a different axis:
 - **Validation:** Does the check correspond to the legal obligation?  These kinds of claims are subject to interpretation, contestable, and are not machine-decidable.  They're determined by a jurist, not a hash. Validation asks: "Are we doing the right thing?"  
 - **Grounding:** Does the artifact stay true of the running system as data, context, and providers drift? These are claims that can only be assessed by accessing extralinguistic reality. This is **L4**.  Grounding asks: "Does this represent what's actually happening in the real world?"  
 
-The depth of the evidence is orthogonal to the kinds of claims that it can support.  A system can pass L1–L3 flawlessly and still fail validation, because validation asks whether the checks were the _right_ checks, not whether the checks ran _correctly_. Grounding asks whether claims stay true as the world moves. 
+Validation is the odd one out. Verification and grounding are really regions of the depth axis (L1–L3 and L4); validation sits off the stack entirely. A system can pass L1–L3 flawlessly and still fail validation, because validation asks whether the checks were the _right_ checks, not whether they ran _correctly_.
 
-The Evidence Factory is strong on verification, deliberately modest about validation, and necessarily bounded on grounding. Each "What it doesn't establish" below says which of the three a principle is reaching for, and where it stops.
+The Evidence Factory is strong on verification, deliberately modest about validation, and necessarily bounded on grounding. Each "What it doesn't establish" section below says which of the three a principle is reaching for, and where it stops.
 
 </details>
 
@@ -32,9 +32,9 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 *How we could have chosen differently:* The alternative is compliance as narrative, where the system's ostensible fulfillment of the requirements is described in prose that can't be contradicted. 
 
-*Where we are now:* 1. Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is falsifiability at **L1–L2**.  
+*Where we are now:* Gates encode pass/fail criteria against the evidence manifest, so a missing or malformed artifact fails the build. This is falsifiability at **L1–L2**.  
 
-*What's not established:* Falsifiable checks are necessary, but they're not sufficient.  The check can be perfectly decidable ("does human-oversight.json exist and match schema) and still be a poor proxy for the obligation it stands in for (real-life meaningful human oversight under [Article 14](https://explorer.artificialintelligenceact.eu/en/#article-14)). That gap is _construct validity:_ does passing the check mean the obligation has actually been met, and it must be settled by a jurist, not by the check passing. Principle 8 is where we flesh out that claim.
+*What's not established:* Falsifiable checks are necessary, but they're not sufficient.  The check can be perfectly decidable ("Does human-oversight.json exist and match the schema?") and still be a poor proxy for the obligation it stands in for (real-life, meaningful human oversight under [Article 14](https://explorer.artificialintelligenceact.eu/en/#article-14)). That gap is _construct validity:_ does passing the check mean the obligation has actually been met? That's settled by a jurist, not by the check passing. Principle 8 is where we flesh out that claim.
 
 
 ## 2. Public rules, adversary-checkable integrity
@@ -42,7 +42,7 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 *How we could have chosen differently:* If the evidence exists at all, it often lives as a PDF report in an Enterprise Content Management system, or maybe even in a proper Governance, Risk, and Compliance system with role-based access control, audit logs, and tamper-resistant storage.  We still have to trust the producer's systems.  In high-risk public-sector use, however, the auditor is adversarial by design: a supervisory authority (Nkom), an appeals body (Nav klageinstans), a journalist exercising right of access.  Controls you have to trust fail precisely when trust is insufficient; evidence you can recompute does not.
 
-*Where we are now:* Each run emits a content-addressed manifest bound to a commit and a CI run; on main the bundle is signed for tamper-evidence. Existence and integrity at L1–L2. TCB composition not yet specified.
+*Where we are now:* Each run emits a content-addressed manifest bound to a commit and a CI run; on main the bundle is signed for tamper-evidence. Existence and integrity at L1–L2. The TCB composition (TCB = "trusted computing base", the components you have to trust for the integrity claim to hold) has not yet been specified.
 
 *What's not established:* Signing and content-addressing give integrity and tamper-evidence. They do not give validity. A signature proves the bytes are unchanged since signing, not that they were true when signed. So this principle relocates trust, it does not remove it.  Verifying evidence validity still rests on the build environment and the legal interpretations.
 
@@ -54,7 +54,7 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 *Where we are now:* Presence gates fail the pipeline on any missing required artifact, with an actionable message naming the file, the error, and the fix. Strict at L1. Override paths exist for DevEx, but a waiver is itself recorded evidence. 
 
-*What's not established:* "Fail-closed" can make claims about the system's evidence as measured against encoded requirement set, but it's silent about the _completeness_ of that set against the legal corpus.  Coverage of the encoding against the law is a separate, unguaranteed property that has to be tracked somewhere other than the gate.  Additionally, a waiver that the team can self-approve is exactly the kind of compliance theater we're trying to avoid by using this system: recorded, exceptional, and useless as a control. The authority to grant a waiver must itself be bounded and evidenced. Who may grant it, on what grounds, with what expiry, and reviewed by whom?
+*What's not established:* "Fail-closed" can make claims about the system's evidence as measured against the encoded requirement set, but it's silent about the _completeness_ of that set against the legal corpus.  Coverage of the encoding against the law is a separate, unguaranteed property that has to be tracked somewhere other than the gate.  Additionally, a waiver that the team can self-approve is exactly the kind of compliance theater we're trying to avoid by using this system: recorded, exceptional, and useless as a control. The authority to grant a waiver must itself be bounded and evidenced. 
 
 
 ## 4. Govern the claim, not the construction
@@ -78,7 +78,7 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 *What's not established:* Two limits here, both deliberate trade-offs rather than oversights: 
 - Consistency cuts both ways: when the central interpretation is wrong, every integrated system is consistently, confidently wrong.
-- The "byproduct" only carries trust when it's is causally downstream of the thing it attests.  How we differentiate between causal byproducts vs. separately-authorable assertions is a major open issue.
+- The "byproduct" only carries trust when it's causally downstream of the thing it attests.  How we differentiate between causal byproducts vs. separately-authorable assertions is a major open issue.
 
 
 ## 6. The compliant path is the easy path
@@ -89,11 +89,11 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 *Where we are now:*  Gate failures are actionable (e.g. `missing required file: governance/human-oversight.json`) Policies are public and human-readable, **L1–L2**. The wider claim is still partly aspirational: the factory is navigable by engineers, less so by the auditor reading the bundle cold. 
 
-*What's not established:* "Hard to make mistakes" addresses accidental non-compliance. More sinister is the waiver path mentioned in principle 3 ("Fail-closed").  The mentioned waiver model needs to be decided upon. 
+*What's not established:* "Hard to make mistakes" addresses accidental non-compliance. More sinister is the waiver path mentioned in principle 3 ("Fail-closed").  The mentioned waiver model needs to be decided upon: who may grant it, on what grounds, with what expiry, and reviewed by whom?
 
 ## 7. Evidence is append-only and lifecycle-long
 
-*What it means:* Governance is integrated with the system from the first commit to decommissioning.  Version-controlled policies define what counts as a meaningful change. Each such change produces a new evidence package; previously-generated evidence is never overwritten. And a rollback is not an exit from the evidence trail; it's a new entry. Each evidence artifact records both the system version evaluated and the governance policy version that defined the criteria. The rules that encode governance requirements are versioned and amendable; corrections are tracked as changes, because governance criteria that can't be updated can't be upgraded.
+*What it means:* Governance is integrated with the system from the first commit to decommissioning.  Version-controlled policies define what counts as a meaningful change. Each such change produces a new evidence package; previously-generated evidence is never overwritten. And a rollback is not an exit from the evidence trail; it's a new entry. Each evidence artifact records both the system version evaluated and the governance policy version that defined the criteria. The rules that encode governance requirements are versioned and amendable; corrections are tracked as changes, because governance criteria that can't be updated can't be improved.
 
 *How we could have chosen differently:* The alternative is periodic or ad-hoc analysis.  But systems drift, get repurposed, get updated, get deprecated.  If the compliance documentation isn't tied to the actual changes that affect outcomes, it's likely to be out of date (which is to say, false).  If the governance criteria aren't version-controlled as well, we can't tell which criteria the system was evaluated up against.
 
@@ -103,7 +103,7 @@ The Evidence Factory is strong on verification, deliberately modest about valida
 
 ## 8. Interpretation is a versioned artifact, separate from the check
 
-*What it means:* The legal interpretation (what the obligation requires, and why) is a distinct, versioned, reviewable artifact addressing the question, the alternatives considered, the conclusion, and the consequence for the evaluation.  Checks reference the interpretations by ID and version.  This ensures that implementation bugs (check ≠ interpretation) and legal errors(interpretation ≠ law) can be contested independently.    
+*What it means:* The legal interpretation (what the obligation requires, and why) is a distinct, versioned, reviewable artifact addressing the question, the alternatives considered, the conclusion, and the consequence for the evaluation.  Checks reference the interpretations by ID and version.  This ensures that implementation bugs (check ≠ interpretation) and legal errors (interpretation ≠ law) can be contested independently.    
 
 *How we could have chosen differently:* We could fuse the interpretation into the policy code. Then an interpretation dispute and a coding bug look identical to anyone reading the bundle cold — and the jurist has nowhere to register a disagreement except by editing executable code, which is the wrong instrument.
 
@@ -132,7 +132,7 @@ These principles act as a compass for developing the governance system itself. T
    - *Holistic perspective:* Quality and internal control are connected. The governance system should help us assess how changes in one process affect Nav as a whole.
 
 2. **Proportionate and risk-based:** Governance must balance the drive to explore opportunities with the responsibility to operate safely and lawfully, taking users, society, employees, suppliers, and public trust into consideration. Requirements and oversight scale with uncertainty, risk, and consequence, with clear prioritization criteria so we're consistent about what triggers stricter requirements.
-    - *Governance force where it's needed:* Stricter requirements for assessment, documentation, decision authority, and control apply when the potential for serious harm is high or when uncertainty is substantial.
+    - *Firmer governance where it counts:* Stricter requirements for assessment, documentation, decision authority, and control apply when the potential for serious harm is high or when uncertainty is substantial.
     - *Resources where the need is greatest:* We direct support, capacity, and expertise to where risk or complexity warrants it, while avoiding making low-risk work unnecessarily burdensome.
 
 3. **Lifecycle-oriented and learning:** Governance is not a one-time exercise at launch. It must follow systems from start to finish. We continuously use what we learn to make governance simpler and more precise.
