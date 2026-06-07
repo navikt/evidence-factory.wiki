@@ -24,7 +24,7 @@ Because artifact identity is bound to content hashes, any later change to a reco
 
 ## Governance inputs
 
-The `governance/` folder holds the human-authored half of the kernel: structured JSON files treated as required evidence and bundled, hashed, and gated like everything else. Filenames are a stable API, which is to say that a check refers to e.g. `governance/human-oversight.json` by name, so renaming a file silently breaks a gate. Each file carries `schema_version`, `title`, and `body`.
+The `governance/` folder holds the human-authored half of the kernel: structured JSON files treated as required evidence and bundled, hashed, and gated like everything else. Filenames are a stable API, which is to say that a check refers to e.g. `governance/human-oversight.json` by name, so renaming a file triggers an explicit gate failure. Each file carries `schema_version`, `title`, and `body`.
 
 ## The pipeline
 
