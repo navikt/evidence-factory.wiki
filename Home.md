@@ -13,7 +13,7 @@ Evidence Factory tests whether AI Act compliance can be infrastructure rather th
 - [Engineering principles](Engineering-principles): the implementation discipline that keeps those design commitments honest.
 
 ### The artifact
-- [Architecture & how it works](Architecture-and-how-it-works): definition vs. enforcement, the evidence-bundle contract, and the CI pipeline from governance inputs to a signed, policy-gated bundle.
+- [Architecture & how it works](Architecture-%26-how-it-works): definition vs. enforcement, the evidence-bundle contract, and the CI pipeline from governance inputs to a signed, policy-gated bundle.
 
 ### The frontier
 - [Research relevance & open problems](Research-relevance-and-collaboration): what's genuinely unsolved, organized by the four-layer model. Open questions are grouped by discipline (legal, formal methods, assurance, ethics), so collaborators can find their entry point.
