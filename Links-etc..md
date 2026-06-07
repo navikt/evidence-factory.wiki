@@ -1,1 +1,2 @@
 * [in-toto](https://in-toto.io/): in-toto is designed to ensure the integrity of a software product from initiation to end-user installation. It does so by making it transparent to the user what steps were performed, by whom and in what order
+* [AI SBOM Initiative](https://genai.owasp.org/initiatives/ai-sbom-initiative/): The OWASP AIBOM Initiative advances open, standardized approaches to AI supply chain transparency and security by operationalizing the concept of an AI Bill of Materials (AIBOM).
