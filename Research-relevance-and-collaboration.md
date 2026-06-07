@@ -6,15 +6,7 @@ Evidence Factory is a concrete research and engineering artifact for exploring e
 4. [Evidence epistemics and trust](#epistemics)
 5. [Governance of the governance system](#governance)
 
----
-
-## The four-layer model
-This project uses a four-layer model to label the depth of evidence:
-
-- **L1 presence:** The evidence exists.
-- **L2 structure:** The evidence is well-formed.
-- **L3 coherence:** The claims are mutually consistent across artifacts (referential consistency, e.g. the model version in the risk assessment matches the model card).
-- **L4 grounded validity:** The evidence stays true of the running system as the system, data, and context change. This is where the factory hands off to runtime monitoring and human review.
+Check out [How we label evidence](How-we-label-evidence) for an explanation of the L1 - L4 model and verification/grounding/validation. 
 
 ## Areas of interest
 
