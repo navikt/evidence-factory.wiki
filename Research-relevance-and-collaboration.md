@@ -1,5 +1,14 @@
-Evidence Factory is a concrete research and engineering artifact for exploring executable AI governance: how governance requirements can be translated into machine-verifiable policies, CI/CD gates, provenance-preserving evidence bundles, and auditable system documentation.
+Evidence Factory is a concrete research and engineering artifact for exploring executable AI governance: how governance requirements can be translated into machine-verifiable policies, CI/CD gates, provenance-preserving evidence bundles, and auditable system documentation.  The research questions fall into the following categories:
 
+1. [Verification: how deep can decidable checks go?](#verification) 
+2. [Validation: are we checking the right thing?](#validation)
+3. [Grounding in extralinguistic reality](#grounding)
+4. [Evidence epistemics and trust](#epistemics)
+5. [Governance of the governance system](#governance)
+
+---
+
+## The four-layer model
 This project uses a four-layer model to label the depth of evidence:
 
 - **L1 presence:** The evidence exists.
