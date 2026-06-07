@@ -15,9 +15,9 @@ L1–L3 are decidable over the artifact set: everything a check compares lives i
 ### Grounding 
 The moment a check has to ask whether an artifact matches *the running system* rather than *another artifact*, it has crossed into L4 and is no longer decidable over the bundle.  L4 can only be settled by examining extralinguistic reality: the running system, its data, its drift.  The question here is "does this statement represent what's actually happening?"  L4 is where the Evidence Factory hands off to runtime monitoring and human review.
 
-## The second axis: validation
+## Validation
 
-Depth isn't the whole story, because a check can be perfectly deep and still be the wrong check.  *Validation** asks whether the check corresponds to the legal obligation at all: "are we checking the right thing?"
+Depth isn't the whole story, because a check can be perfectly deep and still be the wrong check.  *Validation** asks whether the check corresponds to the legal obligation at all: "are we checking the right thing?"  It's the second axis in this model.
 
 For example, `human-oversight.json` can exist (L1), match its schema (L2), and cite the same model version as every other artifact (L3), but none of that establishes that _meaningful human oversight under [Article 14](https://explorer.artificialintelligenceact.eu/en/#article-14) has actually been achieved_. That correspondence is settled by a jurist, not a hash.  It's inherently contestable, interpretive, and not machine-decidable.
 
