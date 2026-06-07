@@ -1,0 +1,1 @@
+* [in-toto](https://in-toto.io/): in-toto is designed to ensure the integrity of a software product from initiation to end-user installation. It does so by making it transparent to the user what steps were performed, by whom and in what order
