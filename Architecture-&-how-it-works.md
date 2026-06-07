@@ -37,7 +37,7 @@ Note that this scoping is deliberately config, not governance evidence.  Routing
 
 ### CI steps
 
-On a pull request:
+Once scope passes, the PR run proceeds:
 
 1. train + eval (small, deterministic)
 2. generate the SBOM
