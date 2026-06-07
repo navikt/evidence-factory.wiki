@@ -4,7 +4,8 @@ The design of the Evidence Factory separates two things that usually get tangled
 
 **The governance kernel** defines the requirements. It specifies the evidence a build must produce and the invariants that evidence must satisfy,  expressed as stable filenames, JSON schemas, and policy rules. The kernel is the answer to "what counts as a governed release," and it's owned by the _people_ accountable for that answer, not by the build.
 
-**The evidence factory** enforces those requirements. On each run it trains a small model, runs evaluation, generates supply-chain artifacts (an SBOM and a vulnerability scan), assembles the outputs into a deterministic bundle with a hash manifest, validates that bundle with policy-as-code, and on push to `main` signs it for tamper-evidence.
+**The evidence factory** enforces those requirements in CI. After scope classification, CI runs only the steps needed for the detected change scope.
+For governance/model-affecting changes, CI runs train/eval, generates supply-chain artifacts (an SBOM and a vulnerability scan), assembles the outputs into a deterministic bundle with a hash manifest, validates that bundle with policy-as-code, and on push to `main` signs it for tamper-evidence.
 
 The kernel says what must exist; the factory produces it and checks it.
 
