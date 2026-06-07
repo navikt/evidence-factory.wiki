@@ -2,7 +2,7 @@ Goals say something about _what_ a project intends to accomplish; design princip
 
 In order to stay intellectually honest, every principle specifies what this project would look like if the choice had been made differently.  We list the PoC implementation status for every principle.  And since this is a governance system whose own claims have to survive scrutiny, we also address what the principle does _not_ establish.  
 
-Check out the wiki page on [How we label evidence](How-we-label-evidence) for an explanation of what L1 - L4 mean, and [Research questions](Research-relevance-and-collaboration/) for more about where we want to go.
+Check out [How we label evidence](How-we-label-evidence) for an explanation of the L1 - L4 model and verification/grounding/validation, and [Research questions](Research-relevance-and-collaboration/) for more about where we want to go.
 
 ## 1. Falsifiability
 
