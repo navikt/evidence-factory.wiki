@@ -27,7 +27,17 @@ The `governance/` folder holds the human-authored half of the kernel: structured
 
 ## The pipeline
 
-CI is the source of truth. A local run reproduces most of the steps, but the authoritative bundle is the one CI produces.  A local run can omit the supply-chain steps, and the policy gate will fail until they're present. On a pull request:
+CI is the source of truth. A local run reproduces most of the steps, but the authoritative bundle is the one CI produces.  
+
+### Scope routing (runs first)
+
+Not every change invalidates every piece of evidence. A declarative scope map (`config/file-scope.json`) classifies what a diff touches, so CI routes the build accordingly and runs a scope policy check early, failing fast before the expensive train/scan steps. Which changes count as model-affecting versus governance-affecting is the load-bearing decision here, and it connects directly to the trigger/invalidation problem in [Research relevance](Research-relevance-and-collaboration): re-evaluation triggers on changes in the repo, but evidence is invalidated by changes in the world.
+
+Note that this scoping is deliberately config, not governance evidence.  Routing metadata and compliance evidence are different kinds of things, and keeping them apart stops a CI-plumbing change from reading as a change to the evidence record.  But the _classification_ encoded here (which changes count as model-affecting versus governance-affecting) is the load-bearing decision for the lifecycle claim, and it's where the architecture meets its hardest open problem: re-evaluation triggers on a change in the *repo*, while evidence is invalidated by a change in the *world* (see [Research relevance](Research-relevance-and-collaboration)).
+
+### CI steps
+
+On a pull request:
 
 1. train + eval (small, deterministic)
 2. generate the SBOM
@@ -36,7 +46,8 @@ CI is the source of truth. A local run reproduces most of the steps, but the aut
 5. run the policy gates
 6. upload the evidence artifacts
 
-On push to `main`, the bundle is signed (keyless) and the signatures uploaded.
+On push to `main`, the bundle is signed (keyless) and the signatures uploaded.  A local run can omit the supply-chain steps, and the policy gate will fail until they're present. 
+
 
 ## Policy gates
 
