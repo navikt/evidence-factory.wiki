@@ -58,3 +58,14 @@ Where a research question has a buildable element that makes the question sharpe
 
 **Does one-interpretation-per-obligation survive the ways in which obligations interlock?** Article 9 risk management feeds Article 14 human oversight feeds Article 13 transparency.  If the interpretation artifact ([design principle](Design-principles/) 8) assumes a clean one-note-per-obligation mapping, it may not survive contact with obligations that are genuinely entangled.  What's the artifact model when an interpretation has to span several obligations at once?  Basically, how do interpretations compose?
 
+### 3. Grounding: the L4 boundary
+
+The deepest cluster, and the one most likely to stay open. Grounding asks whether a claim stays true of the running system as the world moves...and no artifact can answer that about itself.
+
+**The trigger/invalidation mismatch.** Re-evaluation triggers on a change in the code, whereas evidence is invalidated by a change in the _world_: data drift, a shift in deployment context, a model provider silently updating behavior behind an API, a regulatory reinterpretation. How do we detect that evidence has gone stale when nothing in the repo moved? This is the core open problem of the whole lifecycle claim. The buildable element of this issue (re-running a certified eval protocol on trigger and comparing to the evidence-bundle baseline, [#17](https://github.com/navikt/evidence-factory/issues/17)) handles the part where _something in the repo moves_.  Is it possible to find non-code change-sensors that trigger re-evidencing?  We also owe an honest account of what such sensors structurally can't catch.
+
+**What counts as an adequate oracle?** "Stays true of the running system" needs an oracle outside the artifact. For which obligations is runtime monitoring an adequate oracle, and for which is human review required?
+
+**Can the handoff stay inside the evidence trail?** At L4 the factory hands off to runtime monitoring and human review. The risk is that the handoff becomes the place evidence goes to die. Can the _result_ of a human review or a monitoring alert re-enter the trail as a first-class, causal artifact,  so the trail doesn't simply stop at the boundary of what's mechanical?
+
+**Is L4 machine-checkable at all, or only routable?** It may be that grounded validity is always a human or process property, and the most the factory can honestly do is _route to_ it, it can't ever _establish_ it. If so, naming that boundary precisely matters more than pretending to close it. Filing a boundary as a TODO is how a project fails its own falsifiability test.
