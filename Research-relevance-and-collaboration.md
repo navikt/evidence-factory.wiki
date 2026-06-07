@@ -36,6 +36,7 @@ Where a research question has a buildable element that makes the question sharpe
 
 ## Open research questions
 
+<a name="verification" />
 ### 1. Verification: how deep can decidable checks go?
 
 **What is the full set of decidable cross-artifact consistency checks (L3)?** Referential consistency--the model version in the risk assessment matches the model card, the dataset cited in the evaluation is the one the system was trained on--is decidable over the artifact set.  The open question is how far that reaches before it stops being mechanical.  This is closer to cataloguing than to research, and most of it belongs in the issue tracker, e.g. :
@@ -44,6 +45,7 @@ Where a research question has a buildable element that makes the question sharpe
 
 **Where exactly is the L3 coherence/L4 grounding boundary?**  A consistency check is decidable as long as everything it compares lives in the artifact set. The moment a check needs to ask whether an artifact matches _the running system_ rather than _another artifact_, it has crossed into grounding and is no longer decidable over the bundle. Drawing that line precisely tells us which coherence claims the factory can actually make.
 
+<a name="validation" />
 ### 2. Validation: can "are we checking the right thing" be made tractable without faking decidability?
 
 **Which obligations land on the validation axis at all?** Before asking how to validate, we should ask which obligations even need it. Each AI Act obligation falls into one of three buckets: those that admit a decidable check (verification), those that require an interpretive call (validation), and those that require an oracle on the running system (grounding). 
@@ -58,6 +60,7 @@ Where a research question has a buildable element that makes the question sharpe
 
 **Does one-interpretation-per-obligation survive the ways in which obligations interlock?** Article 9 risk management feeds Article 14 human oversight feeds Article 13 transparency.  If the interpretation artifact ([design principle](Design-principles/) 8) assumes a clean one-note-per-obligation mapping, it may not survive contact with obligations that are genuinely entangled.  What's the artifact model when an interpretation has to span several obligations at once?  Basically, how do interpretations compose?
 
+<a name="grounding" />
 ### 3. Grounding: the L4 boundary
 
 The deepest cluster, and the one most likely to stay open. Grounding asks whether a claim stays true of the running system as the world moves...and no artifact can answer that about itself.
@@ -70,6 +73,7 @@ The deepest cluster, and the one most likely to stay open. Grounding asks whethe
 
 **Is L4 machine-checkable at all, or only routable?** It may be that grounded validity is always a human or process property, and the most the factory can honestly do is _route to_ it, it can't ever _establish_ it. If so, naming that boundary precisely matters more than pretending to close it. Filing a boundary as a TODO is how a project fails its own falsifiability test.
 
+<a name="epistemics" />
 ### 4. Evidence epistemics and trust
 
 **Causal byproduct vs. separately-authorable assertion.** A test report from a real run is causally downstream of the work it attests; a hand-authored `human-oversight.json` is an assertion wearing a byproduct's clothes. An L1 presence check can't tell them apart, and that means that "evidence as a byproduct" only carries trust for the artifacts that genuinely are a byproduct. Can the distinction be made machine-_detectable_, or at least machine-_visible_?  A status enum requiring each claim to declare its verification layer (`assertion_only | existence | structure | coherence | grounded_validity`) and status ([#26](https://github.com/navikt/evidence-factory/issues/26)) makes the gap visible.  But declaration of which byproducts are genuine causal byproducts is still self-reported.  Can we figure out a way to attest the provenance of the evidence-generating _step_, not just the evidence itself?  Provenance attestation in the [https://slsa.dev/](SLSA) sense, applied to governance artifacts rather than build artifacts?
@@ -77,3 +81,10 @@ The deepest cluster, and the one most likely to stay open. Grounding asks whethe
 **Attestation chaining across a system of systems.** Each AI system carries its own evidence bundle. Can those attestations be _composed_, so we can prove properties about the combination, not just the parts?  Composing attestations whose referents all live in the artifact set is decidable in principle; the formal target is a verifiable claim like "this human-in-the-loop workflow, composed of these three components, satisfies its oversight requirement." (The "satisfies its oversight requirement" clause is where composition touches validation.)  So we can imagine a composition method that states which combined properties are decidable over the bundle and which smuggle in a validation call. (This is premature ATM since the workflow is single-model, so there's nothing to compose, see [#16](https://github.com/navikt/evidence-factory/issues/16).)
 
 **Minimal TCB, and is keyless signing legally sufficient?** What is the smallest trusted computing base for the integrity claim?  With Sigstore keyless signing, that's Fulcio, the Rekor transparency log, and the OIDC identity provider. The open legal question is whether that satisfies the AI Act's technical-documentation and record-keeping obligations (Annex IV), or whether eIDAS-qualified signatures are required for evidence meant to hold up before a supervisory authority ([#35](https://github.com/navikt/evidence-factory/issues/35)). A related precondition underlies the legal question: a complete Annex IV(2)(g) record has to state which governance policy version performed each evaluation ([#31](https://github.com/navikt/evidence-factory/issues/31)).
+
+<a name="governance" />
+### 5. Governance of the governance system
+
+**What makes a waiver a control rather than theater?** A waiver that the team can self-approve is recorded, exceptional...and useless. The override path is a major weakness in fail-closed.  Who may grant a waiver, on what grounds, with what expiry, reviewed by whom...and can the _authority_ to grant one be itself bounded and evidenced, not merely the waiver recorded after the fact?
+
+**Does compliance-as-code create a responsibility gap?** When the gate passes green and the system still harms someone, who is accountable? There's a risk that a passing check becomes a moral crumple zone, diffusing the accountability the law assigns to a named provider or deployer into "the system said it was fine."  This is the question most likely to come from outside the engineering frame, which is exactly why it should be named first rather than discovered late.
