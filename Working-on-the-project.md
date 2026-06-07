@@ -15,7 +15,7 @@ Use Python 3.13 to match CI and the pinned dependencies (see `.python-version`).
 
 ## Data handling
 
-This is a public repository. It must contain **synthetic data only** — no secrets, internal URLs, PII, or internal documents. That rule is what lets the project be open at all, and it's enforced, not merely requested.
+This is a public repository. It must contain **synthetic data only**: no secrets, internal URLs, PII, or internal documents.
 
 - if you're unsure whether something is safe to include, omit it and leave a `TODO`
 - the full list and the agent-enforcement policy are in [`AGENTS.md` § Anonymity and data handling](https://github.com/navikt/evidence-factory/blob/main/AGENTS.md#anonymity-and-data-handling), which is canonical — this is a summary
