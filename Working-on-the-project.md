@@ -41,7 +41,7 @@ conftest verify --policy policy
 
 Also run the scope preflight (the same early scope gate CI runs) so routing is settled off the pipeline rather than discovered in it. Those commands, plus the full local run, are in the [README](../blob/main/README.md#local-scope-preflight).
 
-**Local vs CI.** The full policy gate needs the SBOM and vulnerability-scan outputs, which CI produces before assembling the bundle. A quick local run can skip them, but the gate fails until they're present — so for a faithful check, run the full pipeline in the sandbox, or rely on CI.
+**Local vs CI.** The full policy gate needs the SBOM and vulnerability-scan outputs, which CI produces before assembling the bundle. A quick local run can skip them, but the gate fails until they're present.  For a faithful check, run the full pipeline in the sandbox, or rely on CI.
 
 ## Working with AI agents
 
