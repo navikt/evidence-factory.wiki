@@ -1,5 +1,3 @@
-# Architecture & how it works
-
 The design of the Evidence Factory separates two things that usually get tangled: *what must be true* for a release to count as governed, and *the mechanisms that make it true and prove it*. The first is fixed and human-owned; the second is automated and runs in CI. Keeping them apart is what lets a governance specialist change a requirement without touching pipeline code, and what lest a developer change pipeline code without silently weakening a requirement.
 
 ## Definition vs. enforcement
