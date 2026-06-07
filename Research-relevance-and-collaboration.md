@@ -37,6 +37,7 @@ Where a research question has a buildable element that makes the question sharpe
 ## Open research questions
 
 <a name="verification" />
+
 ### 1. Verification: how deep can decidable checks go?
 
 **What is the full set of decidable cross-artifact consistency checks (L3)?** Referential consistency--the model version in the risk assessment matches the model card, the dataset cited in the evaluation is the one the system was trained on--is decidable over the artifact set.  The open question is how far that reaches before it stops being mechanical.  This is closer to cataloguing than to research, and most of it belongs in the issue tracker, e.g. :
