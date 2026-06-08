@@ -17,7 +17,7 @@ The moment a check has to ask whether an artifact matches *the running system* r
 
 ## Validation
 
-Depth isn't the whole story, because a check can be perfectly deep and still be the wrong check.  *Validation** asks whether the check corresponds to the legal obligation at all: "are we checking the right thing?"  It's the second axis in this model.
+Depth isn't the whole story, because a check can be perfectly deep and still be the wrong check.  *Validation* asks whether the check corresponds to the legal obligation at all: "are we checking the right thing?"  It's the second axis in this model.
 
 For example, `human-oversight.json` can exist (L1), match its schema (L2), and cite the same model version as every other artifact (L3), but none of that establishes that _meaningful human oversight under [Article 14](https://explorer.artificialintelligenceact.eu/en/#article-14) has actually been achieved_. That correspondence is settled by a jurist, not a hash.  It's inherently contestable, interpretive, and not machine-decidable.
 
